@@ -1,0 +1,365 @@
+@media (min-width: 768px) {
+}
+
+@media (min-width: 991px) {
+   .registration-box {
+  min-height: 100vh;
+  background: #f9f9f9;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+}
+  .registration_event {
+   
+ 
+    border-radius: 0px;
+   
+}
+.thumb img{
+  
+}
+}
+
+@media (min-width: 1200px) {
+}
+
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 991px) {
+}
+
+@media (max-width: 768px) {
+}
+
+@media (max-width: 575px) {
+}
+
+
+
+
+
+/* Login Page */
+/* @media (max-width: 768px) {
+ .registration-box {
+  min-height: 100vh;
+  background: #f9f9f9;
+  padding: 0px 0 !important;
+}
+  .registration_event {
+   
+ 
+    border-radius: 0px;
+   
+} */
+
+/* Login Page */
+
+/* Header */
+
+@media (max-width: 767px) {
+
+.nav-link {
+  margin: 10px;
+ }
+}
+/* Header */
+/* Banner */
+
+@media (max-width: 1024px) {
+
+.bg {
+   padding: 34px;
+ }
+ .content-text {
+ margin-top: 5%;
+ }
+}
+
+@media (max-width: 768px) {
+.content-text h2 {
+  font-size: 50px;
+
+}
+
+.content-text-span  {
+  font-size: 76px;
+
+ }
+ .content-text { 
+  margin-top: 10%;
+ 
+}
+
+}
+
+@media (max-width: 500px) {
+.content-text h2 {
+  font-size: 34px;
+
+}
+
+.content-text-span  {
+  font-size: 52px;
+
+ }
+ .content-text { 
+  margin-top: 25%;
+ 
+}
+}
+@media (max-width: 375px) {
+.content-text h2 {
+  font-size: 34px;
+
+}
+
+.content-text-span  {
+  font-size: 52px;
+
+ }
+ .content-text { 
+  margin-top: 25%;
+ 
+}
+.bg{
+    padding: 30px;
+  }
+}
+
+
+/* Banner */
+/* Gallery */
+@media (max-width: 1024px) {
+  .img-gallery {
+ 
+  margin:70px auto 50px;
+
+
+}
+}
+@media (max-width:768px){
+ 
+  .img-gallery{
+    margin: 50px auto 50px;
+  }
+}
+@media (max-width:425px){
+  .gallery h2{
+    font-size: 18px;
+  }
+}
+@media (max-width:375px){
+  .gallery h1{
+    font-size: 34px !important;
+  }
+}
+/* Gallery */
+
+
+/* About Us */
+@media (max-width: 1024px) {
+  .about-text h1{
+font-size: 38px;
+  }
+}
+@media (max-width: 991px) {
+  .about-text h1{
+  margin-top: 18px;
+  }
+}
+@media (max-width: 768px) {
+  .about2 {
+    margin-top: 40px;
+    height: 500px;
+  }
+  .about-text h1 {
+    font-size: 46px;
+  }
+}
+
+@media (max-width: 575px) {
+  .about-text h1 {
+    font-size: 40px;
+  }
+
+  .about-text p {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 425px) {
+  .about2 {
+    margin-top: 30px;
+    height: 430px;
+  }
+  .about-text h1 {
+    font-size: 34px;
+  }
+  .about-text h2 {
+    font-size: 18px;
+  }
+  .about-text p {
+    font-size: 18px;
+  }
+}
+@media (max-width: 375px) {
+  .about2 {
+    margin-top: 30px;
+    height: 500px;
+  }
+  }
+/* About Us */
+/* Contact */
+
+@media (max-width: 600px) {
+  .contact_us {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  .contact-form .col-md-6,
+  .contact-form .col-md-12 {
+    width: 100%;
+  }
+
+  .contact {
+    font-size: 16px;
+    padding: 10px 15px;
+  }
+
+  .cont h1 {
+    font-size: 40px;
+  }
+
+  .cont h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 575px) {
+  #contact {
+    margin-top: 40px;
+    background-color: #081f55;
+    padding: 50px 0px;
+    overflow: hidden;
+  }
+
+  .btns {
+    margin-top: 30px;
+    margin-bottom: 60px;
+  }
+}
+/* Contact */
+
+/* Signin Buttons */
+
+@media (max-width: 767px) {
+  .signup {
+    position: relative;
+    /* color: ; */
+
+    bottom: 90px;
+    /* margin: 20px 20px; */
+  }
+  .signup .row {
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+  }
+
+  .signup-btn {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .btn1 a {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .signup {
+    bottom: 100px;
+    padding: 40px 20px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 100%;
+    max-width: 90%;
+  }
+}
+@media (max-width: 425px) {
+  .signup {
+    bottom: 100px;
+    padding: 40px 20px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    width: 100%;
+    max-width: 90%;
+  }
+}
+/* Signin Buttons */
+/* Quiz */
+
+@media (max-width: 425px) {
+  .quiz-text {
+    text-align: center;
+    margin-top: 40px;
+  }
+  .quiz-text h1 {
+    font-size: 46px;
+  }
+  .quiz-text h2 {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+  .progress {
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 0.1rem;
+    background-color: #e2e8f0;
+  }
+  .quiz-q {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+/* Quiz */
+/* Footer */
+@media (max-width: 425px) {
+  #footer {
+    padding: 0px 0px;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .mail-icon{
+    margin-top: 20px;
+  }
+  .footer-text {
+    color: #034c96;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: "Open Sans", sans-serif;
+  }
+  .footer-form input {
+    font-size: 20px;
+
+    overflow: hidden;
+  }
+  .footer-btn {
+    font-size: 22px;
+    font-weight: 400;
+    color: white;
+
+    margin-left: 0px;
+    transition: all 0.3s ease-out;
+  }
+  .f-icon {
+    padding: 10px 10px;
+    font-size: 26px;
+  }
+}

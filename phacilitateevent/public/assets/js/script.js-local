@@ -1,0 +1,277 @@
+// Sticky Navbar Scroll Animation
+window.addEventListener('scroll', function () {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 50) {
+        navbar.classList.add('header-sticky');
+    } else {
+        navbar.classList.remove('header-sticky');
+    }
+});
+
+// Gallery Popup Functions
+const fullimgbox = document.getElementById("fullimgbox");
+const fullimg = document.getElementById("fullimg");
+
+function openfullimg(pic) {
+    fullimgbox.style.display = "flex";
+    fullimg.src = pic;
+}
+
+function closefullimg() {
+    fullimgbox.style.display = "none";
+}
+
+jQuery(document).ready(function ($) {
+    // Smooth scrolling for navbar links with offset for fixed navbar
+    $('a[href*="#"]').not('[href="#"]').click(function (event) {
+        event.preventDefault();
+        const target = $(this.hash);
+        if (target.length) {
+            const navbarHeight = $('.navbar').outerHeight() || 0;
+            $('html, body').animate({
+                scrollTop: target.offset().top - navbarHeight - 20
+            }, 800);
+            if ($('.mobile-menu').hasClass('open')) {
+                $('.mobile-menu').removeClass('open');
+                $('.navbar-toggler-icon').show();
+                $('.fa-xmark').hide();
+            }
+        }
+    });
+
+    // Mobile menu toggle
+    $('.menu-toggle').on('click', function () {
+        $('.mobile-menu').addClass('open');
+        $('.navbar-toggler-icon').hide();
+        $('.fa-xmark').show();
+    });
+
+    $('.menu-close').on('click', function () {
+        $('.mobile-menu').removeClass('open');
+        $('.navbar-toggler-icon').show();
+        $('.fa-xmark').hide();
+    });
+
+    // Preloader
+    $(window).on("load", function () {
+        $(".preloader").fadeOut();
+    });
+
+    if ($(".preloader").length > 0) {
+        $(".preloaderCls").each(function () {
+            $(this).on("click", function (e) {
+                e.preventDefault();
+                $(".preloader").css("display", "none");
+            });
+        });
+    }
+});
+
+// Quiz page
+
+// ---------------------- Quiz Initialization ----------------------
+document.addEventListener('DOMContentLoaded', function () {
+    // Keep track of which question is currently displayed
+    let currentQuestion = 0;
+
+    // Array to store user's selected answers, initially all null
+    let selectedAnswers = new Array(quizData.length).fill(null);
+
+    // ---------------------- DOM Element References ----------------------
+    const questionText = document.getElementById("questionText");           
+    const optionList = document.getElementById("optionList");               
+    const nextBtn = document.getElementById("nextBtn");                     
+    const prevBtn = document.getElementById("prevBtn");                    
+    const currentQuestionSpan = document.getElementById("currentQuestion"); 
+    const totalQuestionsSpan = document.getElementById("totalQuestions");   
+    const progressBar = document.getElementById("progressBar");             
+
+    // ---------------------- Fetch Previously Saved Answer ----------------------
+    // This function retrieves previously selected answer (if any) from the server for a given question
+    async function fetchPreviousAnswer(questionIndex) {
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+        
+            const response = await fetch(`/contect/quiz/answer/${quizData[questionIndex].id}`, {
+                method: 'GET',
+                headers: { 'X-CSRF-TOKEN': csrfToken.content }
+            });
+
+
+            const data = await response.json();
+            return data.option || null; // Return the stored answer or null if not found
+        } catch (error) {
+            // console.error('Error fetching previous answer:', error);
+            return null;
+        }
+    }
+
+    // ---------------------- Save User's Answer to Server ----------------------
+    async function saveAnswer(questionIndex, option) {
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]');
+
+            const response = await fetch('/contect/quiz/dashboard', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken.content
+                },
+                body: JSON.stringify({
+                    question_id: quizData[questionIndex].id,
+                    option: option
+                })
+            });
+
+            const data = await response.json();
+             
+        } catch (error) {
+            console.error('Error saving answer:', error);
+            alert('An error occurred while saving your answer: ' + error.message);
+        }
+    }
+
+    // ---------------------- Display Current Question with Options ----------------------
+    async function showQuestion() {
+        const q = quizData[currentQuestion];
+
+        // Display the current question text
+        questionText.innerText = q.question;
+
+        // Clear previous options before rendering new ones
+        optionList.innerHTML = "";
+
+        // Disable the "Next" button until an answer is selected
+        nextBtn.disabled = true;
+
+        // Update progress bar and question numbers
+        currentQuestionSpan.textContent = currentQuestion + 1;
+        totalQuestionsSpan.textContent = quizData.length;
+        progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+
+        // Load any previously selected answer from the server
+        const previousAnswer = await fetchPreviousAnswer(currentQuestion);
+        selectedAnswers[currentQuestion] = previousAnswer;
+
+        // Dynamically generate radio buttons for each option
+        q.options.forEach(option => {
+            const div = document.createElement("div");
+            div.className = "form-check mb-2";
+
+            const input = document.createElement("input");
+            input.className = "form-check-input";
+            input.type = "radio";
+            input.name = "option";       // same name groups all radios
+            input.value = option;
+            input.id = option;
+
+            // If option was previously selected, mark it as checked
+            if (selectedAnswers[currentQuestion] === option) {
+                input.checked = true;
+                nextBtn.disabled = false; // Enable "Next" since answer exists
+            }
+
+            // Save selection when user changes it
+            input.addEventListener("change", () => {
+                selectedAnswers[currentQuestion] = option;
+                nextBtn.disabled = false;
+            });
+
+            const label = document.createElement("label");
+            label.className = "form-check-label";
+            label.htmlFor = option;
+            label.textContent = option;
+
+            // Append input and label to the DOM
+            div.appendChild(input);
+            div.appendChild(label);
+            optionList.appendChild(div);
+        });
+
+        // Show "Previous" button only if not on the first question
+        prevBtn.style.display = currentQuestion > 0 ? "inline-block" : "none";
+
+        // Update "Next" button appearance if it's the last question
+        if (currentQuestion === quizData.length - 1) {
+            nextBtn.textContent = "Submit"; // Change label to Submit
+            nextBtn.classList.remove("btn-primary");
+            nextBtn.classList.add("btn-success");
+        } else {
+            nextBtn.textContent = "Next"; // Otherwise show "Next"
+            nextBtn.classList.remove("btn-success");
+            nextBtn.classList.add("btn-primary");
+        }
+    }
+
+    // ---------------------- Handle "Next" or "Submit" Button Click ----------------------
+    nextBtn.addEventListener("click", async () => {
+
+        // Save the current selected answer before proceeding
+        if (selectedAnswers[currentQuestion] !== null) {
+            await saveAnswer(currentQuestion, selectedAnswers[currentQuestion]);
+        }
+
+        // If not on the last question, just move forward
+        if (currentQuestion < quizData.length - 1) {
+            currentQuestion++;
+            await showQuestion();
+        } 
+        // If on last question, submit the quiz
+        else {
+            // Prepare answers to send to backend
+            const answers = quizData.map((q, index) => ({
+                question_id: q.id,
+                option: selectedAnswers[index]
+            }));
+
+            try {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]');
+                // if (!csrfToken) throw new Error('CSRF token meta tag not found');
+
+                const response = await fetch('/contect/quiz/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken.content
+                    },
+                    body: JSON.stringify({ answers }) // Send all answers
+                });
+
+                const data = await response.json();
+                
+
+
+                // ---------------------- Show Final Score ----------------------
+                // This part handles the final result after submission
+                const quizCard = document.querySelector(".quiz-card");
+                quizCard.innerHTML = `
+                    <div class="card-body text-center">
+                        <h3>Quiz Completed!</h3>
+                        <p>Your score: ${data.score} out of ${quizData.length}</p>
+                        <p>${(data.score / quizData.length * 100).toFixed(2)}%</p>
+                        <a href="/home" class="btn btn-primary mt-3">Back to Home</a>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('Error submitting quiz:', error);
+                alert('An error occurred while submitting the quiz: ' + error.message);
+            }
+        }
+    });
+
+    // ---------------------- Handle "Previous" Button Click ----------------------
+    prevBtn.addEventListener("click", async () => {
+        if (currentQuestion > 0) {
+            // Save current answer before navigating back
+            if (selectedAnswers[currentQuestion] !== null) {
+                await saveAnswer(currentQuestion, selectedAnswers[currentQuestion]);
+            }
+
+            currentQuestion--;           // Move to the previous question
+            await showQuestion();        // Display it
+        }
+    });
+
+    // ---------------------- Initialize the Quiz ----------------------
+    showQuestion(); // Start the quiz by showing the first question
+});

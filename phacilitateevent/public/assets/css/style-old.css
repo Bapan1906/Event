@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..800&display=swap');
+
+body {
+  font-family: "Open Sans", sans-serif;
+}
+
+textarea {
+  resize: none;
+}
+
+.btn-primary {
+  background-color: #283943;
+}
+
+.logo {
+  max-width: 200px;
+}
+
+.registration-box {
+  min-height: 100vh;
+  background: #f9f9f9;
+}
+
+.registration {
+  width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 4PX #CCC;
+  padding: 40px;
+  border-radius: 10px;
+  background: #fff;
+}

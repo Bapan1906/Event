@@ -1,0 +1,147 @@
+<ul class="sidebar-nav" id="sidebar-nav">
+
+   
+    <!-- End Components Nav -->
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == 'a0a6ba27-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04d6df-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04c145-586e-11ee-b0ba-505bc2e0fcfe')
+
+        <li class="nav-item" style="display:none;">
+    @else
+        <li class="nav-item" style="display:none;">
+    @endif
+
+            <a class="nav-link collapsed" data-bs-target="#components-nav4" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-person-lines-fill"></i><span>Dashboard Management </span><i
+                class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav4"
+            class="nav-content collapse  {{ Route::is('user.list') || Route::is('user.add.index') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-nav">
+            <li>
+                <a href="javascript:void(0);">
+                    <i class="bi bi-arrow-right-short"></i><span>Dashboard</span>
+                </a>
+            </li>
+           
+        </ul>
+    </li>
+
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == 'a0a6ba27-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04d6df-586e-11ee-b0ba-505bc2e0fcfe')
+        <li class="nav-item" style="display:none;">
+    @else
+        <li class="nav-item" style="display:block;">
+    @endif
+    
+        <a class="nav-link collapsed" data-bs-target="#components-nav4" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-person-lines-fill"></i><span>User Management </span><i
+                class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav4"
+            class="nav-content collapse  {{ Route::is('user.list') || Route::is('user.add.index') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-nav">
+            <li>
+                <a href="{{ route('user.list') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Users</span>
+                </a>
+            </li>
+           
+        </ul>
+    </li>
+	
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == 'a0a6ba27-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04d6df-586e-11ee-b0ba-505bc2e0fcfe')
+        <li class="nav-item" style="display:none;">
+    @else
+        <li class="nav-item" style="display:block;">
+    @endif
+	 
+        <a class="nav-link collapsed" data-bs-target="#components-nav5" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-buildings"></i><span>  Company Management </span><i
+                class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav5"
+            class="nav-content collapse  {{ Route::is('user.list') || Route::is('subcompanies') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-nav">
+            <li>
+                <a href="{{ route('subcompanies') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Companies</span>
+                </a>
+            </li>
+           
+        </ul>
+    </li>
+    
+    
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '92d4e506-586b-11ee-b0ba-505bc2e0fcfe') 
+        <li class="nav-item" style="display:block;">
+    @else
+        <li class="nav-item" style="display:none;">
+    @endif
+        <a class="nav-link collapsed" data-bs-target="#components-nav6" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-house-add"></i><span>Land Purchase Management  </span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav6" class="nav-content collapse  {{ Route::is('landpurchases') ? 'show' : '' }}" style="colour:red;" 
+            data-bs-parent="#sidebar-nav">
+            <li>
+                <a href="{{ route('landpurchases') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Purchases</span>
+                </a>												
+            </li>
+
+        </ul>
+    </li>
+
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == 'a0a6ba27-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04d6df-586e-11ee-b0ba-505bc2e0fcfe')
+        <li class="nav-item" style="display:none;">
+    @else
+        <li class="nav-item" style="display:block;">
+    @endif
+    
+        <a class="nav-link collapsed" data-bs-target="#components-nav7" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-person-lines-fill"></i><span>Property Management </span><i
+                class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav7"
+            class="nav-content collapse  {{ Route::is('property.list') || Route::is('property.add.index') ? 'show' : '' }}"
+            data-bs-parent="#sidebar-nav">
+            <li>
+                <a href="{{ route('property.list') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Properties</span>
+                </a>
+            </li>
+           
+        </ul>
+    </li>
+    
+    @if(request()->session()->get('role_id') == 'a0a6ae76-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == 'a0a6ba27-586e-11ee-b0ba-505bc2e0fcfe' || request()->session()->get('role_id') == '8d04d6df-586e-11ee-b0ba-505bc2e0fcfe')
+        <li class="nav-item" style="display:none;">
+    @else
+        <li class="nav-item" style="display:block;">
+    @endif
+     
+        <a class="nav-link collapsed" data-bs-target="#components-nav8" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-gear"></i><span>Settings </span><i class="bi bi-chevron-down ms-auto"></i>
+        </a>
+        <ul id="components-nav8" class="nav-content collapse  {{ Route::is('sitesettings.index') ? 'show' : '' }} {{Route::is('agent.commission.list') ? 'show' : ''}}" style="colour:red;" data-bs-parent="#sidebar-nav">
+
+            <!-- <ul id="components-nav7" class="nav-content collapse  @if(Route::is('sitesettings.index') || Route::is('agent.commission.list')) 'show' @else '' @endif" data-bs-parent="#sidebar-nav"> -->
+
+
+            <li>
+                <a href="{{ route('sitesettings.index') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Site Setting</span>
+                </a>
+            </li>
+            <li>
+				<a href="{{ route('agent.commission.list') }}">
+                    <i class="bi bi-arrow-right-short"></i><span>Agent Commision Setting</span>
+                </a>												
+            </li>
+
+        </ul>
+    </li>
+
+    
+
+    
+</ul>
+
+</aside>

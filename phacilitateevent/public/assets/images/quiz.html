@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/media.css">
+   
+</head>
+
+<body>
+   <nav class="navbar ">
+    <div class="container">
+      <!-- Logo -->
+      <div class="landing-logo">
+        <a href="">
+          <img src="assets/images/landing_logo.png" class="logo-img" alt="">
+        </a>
+      </div>
+
+      <!-- Menu -->
+      <div class="nav-menu ">
+        <ul class="navbar-nav ">
+          <li class="nav-item"><a class="nav-link" href="">Home</a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+           <li class="nav-item"><a class="nav-link" href="#signin">Sign In</a></li>
+        </ul>
+
+
+    
+      </div>
+
+      <div class="humburger">
+        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+
+
+    </div>
+
+
+  </nav>
+
+    <div class="d-flex justify-content-center align-items-center min-vh-100 px-3 py-5">
+        <div class="quiz-card bg-white" style="width: 100%; max-width: 500px;">
+            <div class="card-header">
+                <div class="question-counter">
+                    Question <span id="currentQuestion">1</span> of <span id="totalQuestions">3</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar" role="progressbar" style="width: 33%"></div>
+                </div>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title mb-4" id="questionText">Question text</h5>
+                <form id="optionList" class="mb-4"></form>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button class="btn btn-secondary" id="prevBtn" style="display: none;">Previous</button>
+                    <button class="btn btn-primary" id="nextBtn" disabled>Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer id="footer">
+
+    <div class="container footer">
+      <div class="footer-logo">
+        <img src="assets/images/landing_logo.png" class="footer-logo-img" alt="">
+      </div>
+      <div class="footer-text">
+        <p>Join our mailing list to stay up to date on all things Expotin</p>
+        <form action="" class="footer-form">
+          <input type="text" placeholder="E-mail">
+          <button type="submit" class="footer-btn">Submit</button>
+        </form>
+      </div>
+
+
+      <div class="footer-icon">
+        <i class="fa-brands fa-facebook-f f-icon"></i>
+        <i class="fa-brands fa-twitter f-icon"></i>
+        <i class="fa-brands fa-instagram f-icon"></i>
+        <i class="fa-brands fa-youtube f-icon"></i>
+      </div>
+
+
+      <div class=" copyright">
+        <p>@2025 Copyright. All Rights Reserved</p>
+      </div>
+    </div>
+
+
+  </footer>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/script.js"></script>
+    <script src="jquery.waypoints.min.js"></script>
+    <script src="jquery.counterup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery.counterup@2.1.0/jquery.counterup.min.js"></script>
+
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>
